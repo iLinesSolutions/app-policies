@@ -42,12 +42,6 @@ a:hover{text-decoration:underline}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
 .chip{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--muted)}
 
-/* at a glance */
-.glance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:6px 0 22px}
-.fact{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 14px;display:flex;gap:12px;align-items:flex-start}
-.fact svg{flex:none;width:38px;height:38px;padding:8px;border-radius:12px;background:var(--blue-soft);color:var(--blue)}
-.fact b{display:block;font-size:14.5px;line-height:1.6;color:var(--brand)}
-.fact span{display:block;font-size:13px;line-height:1.6;color:var(--muted)}
 
 /* the policy */
 .doc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;margin-bottom:34px}
@@ -64,6 +58,7 @@ dl{margin:0}
 dt{font-weight:700;color:var(--brand);margin-top:10px}
 dd{margin:0 0 4px}
 .note{background:var(--blue-soft);border-radius:12px;padding:12px 16px;margin-top:10px}
+.note p{margin:0}
 .mail{direction:ltr;unicode-bidi:isolate;font-weight:600}
 
 /* footer, as on the foundation's site */
@@ -73,6 +68,7 @@ footer h3{margin:0 0 10px;font-size:16px;font-weight:700}
 footer p{margin:0;color:rgba(255,255,255,.86);font-size:14px;line-height:1.9}
 footer a{color:#fff}
 footer img{height:40px;width:auto;display:block;margin-bottom:10px}
+footer .bottom .dev{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:baseline}
 footer .bottom{border-top:1px solid rgba(255,255,255,.16);padding:14px 0 18px;font-size:13px;color:rgba(255,255,255,.78);
   display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
@@ -82,14 +78,9 @@ html[lang="en"] [data-lang="en"]{display:revert}
 html[lang="en"] body{line-height:1.75}
 
 @media (min-width:760px){
-  .glance{grid-template-columns:repeat(4,minmax(0,1fr))}
   .doc{padding:34px 40px}
   footer .cols{grid-template-columns:1.2fr 1fr 1fr}
   .hero h1{font-size:36px}
-}
-@media (max-width:759px){
-  .fact{flex-direction:column;gap:8px;padding:14px}
-  .fact svg{width:34px;height:34px;padding:7px}
 }
 @media (max-width:420px){
   .brandbar img{height:38px}
@@ -124,35 +115,13 @@ html[lang="en"] body{line-height:1.75}
     <div class="bar"></div>
     <p><span data-lang="ar">تطبيق إخاء - خدمات المستفيدين</span><span data-lang="en">Ekhaa - Beneficiary Services app</span></p>
     <div class="chips">
-      <span class="chip"><span data-lang="ar">تاريخ السريان: 30 نوفمبر 2026</span><span data-lang="en">Effective date: 30 November 2026</span></span>
-    </div>
-  </div>
-
-  <div class="glance">
-    <div class="fact">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-      <div data-lang="ar"><b>لا بيع ولا إعلانات</b><span>ولا أدوات تحليل أو تتبّع</span></div>
-      <div data-lang="en"><b>No selling, no ads</b><span>and no analytics or tracking</span></div>
-    </div>
-    <div class="fact">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-      <div data-lang="ar"><b>اتصال مشفّر</b><span>بنظام المؤسسة وحده</span></div>
-      <div data-lang="en"><b>Encrypted connection</b><span>to the foundation's system only</span></div>
-    </div>
-    <div class="fact">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
-      <div data-lang="ar"><b>إذن الإنترنت فقط</b><span>لا موقع ولا جهات اتصال</span></div>
-      <div data-lang="en"><b>Internet access only</b><span>no location, no contacts</span></div>
-    </div>
-    <div class="fact">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/></svg>
-      <div data-lang="ar"><b>بياناتك لدى المؤسسة</b><span>وهي المسؤولة عنها</span></div>
-      <div data-lang="en"><b>Your data stays with the foundation</b><span>which is responsible for it</span></div>
+      <span class="chip"><span data-lang="ar">الإصدار 1.0</span><span data-lang="en">Version 1.0</span></span>
+      <span class="chip"><span data-lang="ar">آخر تحديث: 30 نوفمبر 2026</span><span data-lang="en">Last updated: 30 November 2026</span></span>
     </div>
   </div>
 
   <article class="doc" data-lang="ar">
-    <p class="intro">توضّح هذه السياسة كيف يتعامل تطبيق إخاء للجوال («التطبيق») مع معلوماتك. تطوّر التطبيق وتنشره شركة آي لاينز لصالح مؤسسة إخاء الأهلية («المؤسسة»)، والمؤسسة هي المسؤولة عن بيانات المستفيدين.</p>
+    <p class="intro">توضّح هذه السياسة كيف يتعامل تطبيق إخاء للجوال («التطبيق») مع معلوماتك. التطبيق تابع لمؤسسة إخاء الأهلية («المؤسسة»)، وهي المسؤولة عن بيانات المستفيدين.</p>
     <ul class="toc">
       <li><a href="#a1">ما هو التطبيق</a></li><li><a href="#a2">ما تُدخله</a></li><li><a href="#a3">ما يُرسل تلقائيًا</a></li>
       <li><a href="#a4">ما يعرضه من ملفك</a></li><li><a href="#a5">ما يُحفظ على جهازك</a></li><li><a href="#a6">لماذا نستعملها</a></li>
@@ -200,16 +169,19 @@ html[lang="en"] body{line-height:1.75}
       <p>لا تفعّل المؤسسة الدخول إلى التطبيق إلا لملف معتمد، ويصل رمز التحقق إلى رقم الجوال المسجّل فيه. وإن كان المستفيد قاصرًا فيستعمل التطبيق وليّ أمره أو من تحدّده المؤسسة.</p></section>
 
     <section class="s" id="a12"><h2><i>12</i>التعديلات</h2>
-      <p>إن تغيّرت هذه السياسة، سنحدّث هذه الصفحة وتاريخ سريانها.</p></section>
+      <p>إن تغيّرت هذه السياسة، سنحدّث هذه الصفحة، وتاريخ آخر تحديث لها، ورقم إصدارها.</p></section>
 
     <section class="s" id="a13"><h2><i>13</i>التواصل</h2>
-      <p>للاستفسار عن بياناتك أو طلباتك: تواصل مع فرعك في مؤسسة إخاء الأهلية، أو راسلنا على البريد أدناه وسنوصل طلبك إلى المؤسسة.</p>
-      <p>للاستفسار عن التطبيق نفسه: آي لاينز.</p>
-      <p class="note">البريد: <a class="mail" href="mailto:info@ilines.solutions">info@ilines.solutions</a></p></section>
+      <p>للاستفسار عن بياناتك أو طلباتك، أو لطلب الاطلاع على معلوماتك أو تصحيحها: تواصل مع فرعك، أو مع مؤسسة إخاء الأهلية.</p>
+      <div class="note">
+        <p>البريد: <a class="mail" href="mailto:info@ekhaa.org.sa">info@ekhaa.org.sa</a></p>
+        <p>الرقم الموحّد: <a class="mail" href="tel:8003010111">8003010111</a></p>
+        <p>العنوان: الرياض - حي الملقا</p>
+      </div></section>
   </article>
 
   <article class="doc" data-lang="en" lang="en" dir="ltr">
-    <p class="intro">This policy explains how the Ekhaa mobile app (“the app”) handles your information. The app is developed and published by iLines (ALKHUTUT ALMITHALIA L.L.C) on behalf of Ekhaa Foundation (“the foundation”), which is responsible for the beneficiaries’ data.</p>
+    <p class="intro">This policy explains how the Ekhaa mobile app (“the app”) handles your information. The app belongs to Ekhaa Foundation (“the foundation”), which is responsible for the beneficiaries’ data.</p>
     <ul class="toc">
       <li><a href="#e1">The app</a></li><li><a href="#e2">What you enter</a></li><li><a href="#e3">Sent automatically</a></li>
       <li><a href="#e4">Shown from your file</a></li><li><a href="#e5">Stored on your device</a></li><li><a href="#e6">Why we use it</a></li>
@@ -257,12 +229,15 @@ html[lang="en"] body{line-height:1.75}
       <p>The foundation activates app access only for an approved file, and the one-time code is sent to the mobile number registered in it. When the beneficiary is a minor, the app is used by the guardian or by the person the foundation designates.</p></section>
 
     <section class="s" id="e12"><h2><i>12</i>Changes</h2>
-      <p>If this policy changes, we will update this page and its effective date.</p></section>
+      <p>If this policy changes, we will update this page, its last-updated date and its version number.</p></section>
 
     <section class="s" id="e13"><h2><i>13</i>Contact</h2>
-      <p>About your data or your requests: contact your branch of Ekhaa Foundation, or write to us at the email below and we will pass your request to the foundation.</p>
-      <p>About the app itself: iLines (ALKHUTUT ALMITHALIA L.L.C).</p>
-      <p class="note">Email: <a class="mail" href="mailto:info@ilines.solutions">info@ilines.solutions</a></p></section>
+      <p>For questions about your data or your requests, or to ask to see or correct your information: contact your branch, or Ekhaa Foundation.</p>
+      <div class="note">
+        <p>Email: <a class="mail" href="mailto:info@ekhaa.org.sa">info@ekhaa.org.sa</a></p>
+        <p>Unified number: <a class="mail" href="tel:8003010111">8003010111</a></p>
+        <p>Address: Riyadh - Al Malqa</p>
+      </div></section>
   </article>
 
 </main>
@@ -276,10 +251,11 @@ html[lang="en"] body{line-height:1.75}
         <p data-lang="en">The Ekhaa beneficiary services app: submit requests, follow them and receive their notifications.</p>
       </div>
       <div>
-        <h3><span data-lang="ar">التواصل</span><span data-lang="en">Contact</span></h3>
-        <p data-lang="ar">عن بياناتك وطلباتك: فرعك في المؤسسة</p>
-        <p data-lang="en">About your data and requests: your branch</p>
-        <p><a class="mail" href="mailto:info@ilines.solutions">info@ilines.solutions</a></p>
+        <h3><span data-lang="ar">التواصل مع المؤسسة</span><span data-lang="en">Contact the foundation</span></h3>
+        <p><a class="mail" href="mailto:info@ekhaa.org.sa">info@ekhaa.org.sa</a></p>
+        <p><a class="mail" href="tel:8003010111">8003010111</a></p>
+        <p data-lang="ar">الرياض - حي الملقا</p>
+        <p data-lang="en">Riyadh - Al Malqa</p>
       </div>
       <div>
         <h3><span data-lang="ar">روابط</span><span data-lang="en">Links</span></h3>
@@ -288,8 +264,10 @@ html[lang="en"] body{line-height:1.75}
       </div>
     </div>
     <div class="bottom">
-      <span data-lang="ar">تطوّر التطبيق وتنشره آي لاينز لصالح مؤسسة إخاء الأهلية</span>
-      <span data-lang="en">Developed and published by iLines on behalf of Ekhaa Foundation</span>
+      <span class="dev"><span data-lang="ar">تطوير التطبيق:</span><span data-lang="en">App developed by</span>
+        <b lang="en" dir="ltr">iLines Solutions</b> ·
+        <a class="mail" href="https://www.ilines.solutions" rel="noopener">www.ilines.solutions</a> ·
+        <a class="mail" href="mailto:info@ilines.solutions">info@ilines.solutions</a></span>
       <span>© 2026</span>
     </div>
   </div>
